@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Charge City website
 
-## Getting Started
+Marketing site for [Charge City](https://chargecity.co) (Coulomb EV Solutions Pvt Ltd), built with Next.js 16, React 19, Tailwind CSS v4 and Framer Motion.
 
-First, run the development server:
+Project conventions (design tokens, components, forms, SEO) are in [AGENTS.md](AGENTS.md).
+
+## Develop
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copy `.env.example` to `.env.local` and fill in the EmailJS values so the contact and franchise forms can send.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy on Render
 
-## Learn More
+Create a **Web Service** (not a Static Site) from this repo:
 
-To learn more about Next.js, take a look at the following resources:
+| Setting | Value |
+|---|---|
+| Runtime | Node |
+| Build command | `npm ci && npm run build` |
+| Start command | `npm start` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Add these environment variables in the service's **Environment** tab:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `NEXT_PUBLIC_EMAILJS_SERVICE_ID`
+- `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`
+- `NEXT_PUBLIC_EMAILJS_FRANCHISE_TEMPLATE_ID`
+- `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`
 
-## Deploy on Vercel
+They're read at build time, so redeploy after changing them. The build also generates `sitemap.xml` and `robots.txt`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/            Routes (App Router). Old Wix URLs are rewritten in next.config.js.
+components/
+  sections/     Page sections (navbar, footer, hero, …)
+  ui/           Primitives (Button, animations, headings, JSON-LD)
+  forms/        Enquiry and franchise forms (react-hook-form + zod + EmailJS)
+  product/      Product cards
+content/legal/  Privacy, refund and terms text
+lib/            Site details, charger catalogue, metadata and EmailJS helpers
+public/         Images and product brochures
+```

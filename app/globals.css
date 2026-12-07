@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette — the only place colours are defined. */
+  --color-mint: #1ac47d;
+  --color-mint-dark: #128f5a;
+  --color-mint-pale: #eaf8f1;
+  --color-ink: #1a1a1a;
+  --color-stone: #6b7280;
+  --color-stone-light: #9ca3af;
+  --color-parchment: #f7f4ef;
+  --color-warm-white: #fdfcfa;
+  --color-cta-band: #0f1e0f;
+  --color-dark-footer: #1e1c1a;
+
+  --font-serif: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0%);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-warm-white font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif text-ink;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-mint/25;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-sans text-xs font-semibold tracking-[0.18em] text-mint-dark uppercase;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-20 sm:py-28;
+  }
+
+  .prose-legal h2 {
+    @apply mt-10 mb-3 text-xl font-bold;
+  }
+
+  .prose-legal p {
+    @apply mb-4 leading-relaxed text-stone;
+  }
+
+  .prose-legal ul {
+    @apply mb-4 list-disc space-y-2 pl-6 text-stone;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee {
+    animation: none;
+  }
+}
